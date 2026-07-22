@@ -144,47 +144,4 @@ Measured on the same report, same pages:
 | Records source pages | ❌ | ✅ |
 
 Where both pipelines read the same line, they agree on the number every time.
-v2 simply finds more, and tells you where it came from.
-
-Most of the extra data came from the **prompt** (asking for nested rows and
-numeric values), not from markdown — markdown added roughly a further 10% of
-coverage.
-
----
-
-## Limitations
-
-**The company is not verified.** Web search has returned another company's
-report — a request for *Sigma Healthcare* once produced *Sonic Healthcare*'s
-financials, and nothing caught it. Pass `manual_url` when accuracy matters.
-
-**Scanned PDFs are not supported.** Pages must contain selectable text; a report
-that is only images will not be located.
-
-**Some validation warnings are false alarms.** Note tables such as tax
-reconciliations and average-balance schedules are derivations, not sums, so the
-subtotal check does not really apply to them. The balance sheet equation check
-is the reliable signal.
-
-**Statement titles vary between issuers.** Common variants are handled
-(`Income Statements`, `Consolidated Statement of Comprehensive Income`), but a
-new filer may need another entry in `STATEMENT_TITLES`. When a statement is not
-recognised the pipeline reports it rather than guessing.
-
-**`google-generativeai` is deprecated** and prints a warning on startup;
-migrating to `google-genai` is outstanding.
-
----
-
-## Layout
-
-```
-main.py                                 both pipelines, one Swagger page
-financial_serach_update_extraction.py   v2 pipeline
-financal_search.py                      v1 pipeline (original)
-requirements.txt
-.env.example
-```
-
-Generated files (`financal pdf/`, `financial_reports/`, `markdown_cache/`) are
-git-ignored.
+v2 simply finds more, and tells you where it came from and validate it.
