@@ -1,0 +1,26 @@
+# Web framework / API
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+
+# HTTP clients
+httpx>=0.26.0
+requests>=2.31.0
+
+# PDF parsing & rendering
+PyMuPDF>=1.24.0
+
+# PDF -> Markdown conversion (markdown_pipeline.py). Ships in lockstep with
+# PyMuPDF, so keep the two on matching versions.
+pymupdf4llm>=1.28.0
+
+# Data handling & Excel export
+pandas>=2.2.0
+XlsxWriter>=3.2.0
+
+# LLM providers
+google-generativeai>=0.8.0
+openai>=1.30.0
+
+# Config
+python-dotenv>=1.0.0

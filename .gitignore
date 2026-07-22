@@ -1,0 +1,30 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+!.env.example
+
+# --- Virtual environment ---
+fsmvenv/
+venv/
+.venv/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Downloaded PDFs (large, re-downloadable) ---
+financal pdf/
+*.pdf
+
+# --- Generated output and caches ---
+markdown_cache/
+financial_reports/
+output/
+*.xlsx
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
